@@ -12,7 +12,7 @@ export async function GET() {
   } catch (error) {
     return NextResponse.json(
       { error: "Erreur lors de la récupération des tâches" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
     if (!title) {
       return NextResponse.json(
         { error: "Le titre est obligatoire" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -36,9 +36,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json(task, { status: 201 });
   } catch (error) {
+    console.error("Erreur création tâche:", error);
     return NextResponse.json(
       { error: "Erreur lors de la création de la tâche" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

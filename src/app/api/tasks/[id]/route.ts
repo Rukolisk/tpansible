@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 // GET /api/tasks/:id
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: { id: string } },
 ) {
   try {
     const task = await prisma.task.findUnique({ where: { id: params.id } });
@@ -21,7 +21,7 @@ export async function GET(
 // PATCH /api/tasks/:id — met à jour (titre, description, done)
 export async function PATCH(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: { id: string } },
 ) {
   try {
     const body = await request.json();
@@ -33,7 +33,7 @@ export async function PATCH(
   } catch (error) {
     return NextResponse.json(
       { error: "Erreur lors de la mise à jour" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -41,7 +41,7 @@ export async function PATCH(
 // DELETE /api/tasks/:id
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: { id: string } },
 ) {
   try {
     await prisma.task.delete({ where: { id: params.id } });
@@ -49,7 +49,7 @@ export async function DELETE(
   } catch (error) {
     return NextResponse.json(
       { error: "Erreur lors de la suppression" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
